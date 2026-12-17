@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfabetizacao em JS</title>
+</head>
+
+<body>
+    <script>
+        let nome = window.prompt("Digite seu nome :")
+        let numero = nome.length
+        let salario = numero.toFixed(2)
+        let salarioBr = salario.toLocaleString("pt-br", { style: "currency", currency: "brl" })
+        document.write(`${nome} seu nome tem ${nome.length} letras.<br>`)
+        document.write(`<strong>${nome}</strong> seu nome com letras maiusculas: ${nome.toUpperCase()} .</br>`)
+        document.write(`<strong>${nome}</strong> seu salario sera de ${salario}</br>`)
+        document.write(` ${nome} tu vai receber ${salarioBr}`)
+    </script>
+</body>
+
+</html>
