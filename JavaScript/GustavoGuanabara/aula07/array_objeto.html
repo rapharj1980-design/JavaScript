@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<body>
+
+  <h3>MCell - Estoque Simples</h3>
+
+  <input type="text" id="nome" placeholder="Nome do produto">
+  <input type="number" id="preco" placeholder="Preço">
+  <button onclick="adicionar()">Adicionar</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    // 1. O ARRAY de OBJETOS (seus dados)
+    const estoque = [
+      { nome: "Tela iPhone 13", preco: 450 },
+      { nome: "Carregador 20W", preco: 90 }
+    ];
+
+    // 2. RENDERIZAR (pega os dados do array e desenha na tela)
+    function mostrarNaTela() {
+      const lista = document.getElementById("lista");
+      lista.innerHTML = ""; // limpa antes de redesenhar
+
+      for (let i = 0; i < estoque.length; i++) {
+        lista.innerHTML += `<li>${estoque[i].nome} - R$ ${estoque[i].preco}</li>`;
+      }
+    }
+
+    // 3. ADICIONAR (cria um objeto e coloca no array)
+    function adicionar() {
+      const nome = document.getElementById("nome").value;
+      const preco = Number(document.getElementById("preco").value);
+
+      const novoItem = { nome: nome, preco: preco };
+      estoque.push(novoItem);
+
+      mostrarNaTela(); // atualiza a tela
+    }
+
+    mostrarNaTela(); // mostra os 2 itens iniciais
+  </script>
+
+</body>
+</html>
